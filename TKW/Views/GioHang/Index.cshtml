@@ -1,0 +1,126 @@
+﻿@model List<TKW.Models.GioHang>
+
+@{
+    ViewBag.Title = "Giỏ hàng của bạn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="/Content/css/index.css" />
+
+<div class="container mt-5">
+    <h2 class="cart-title">Giỏ hàng của bạn</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h4>Giỏ hàng của bạn đang trống</h4>
+            <a href="@Url.Action("Index","Home")" class="btn btn-primary mt-3">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            <!-- LEFT -->
+            <div class="col-md-8">
+                <h5>Có @Model.Count xe trong giỏ hàng</h5>
+
+                @foreach (var item in Model)
+                {
+                    <div class="cart-item">
+                        <img src="/Content/images/@item.HinhAnh" />
+
+                        <div class="flex-grow-1">
+                            <!-- TÊN XE -->
+                            <strong>@item.TenXe</strong><br />
+
+                            <!-- THÀNH TIỀN -->
+                            <span class="text-danger">
+                                @( (item.SoLuong * item.Gia).ToString("N0") ) đ
+                            </span>
+
+                            <div class="qty-box mt-1">
+                                <button class="qty-btn btn-minus" data-id="@item.IdXe">−</button>
+                                <input class="qty-input" value="@item.SoLuong" disabled />
+                                <button class="qty-btn btn-plus" data-id="@item.IdXe">+</button>
+                            </div>
+                        </div>
+
+                        <span class="remove btn-remove" data-id="@item.IdXe">×</span>
+                    </div>
+                }
+
+                <div class="cart-total">
+                    Tổng: @Model.Sum(x => x.SoLuong * x.Gia).ToString("N0") đ
+                </div>
+
+                <!-- GHI CHÚ -->
+                <div class="note-box mt-4 p-4" style="background:#f7f7f7; border-radius:8px;">
+                    <h5 style="font-weight:600;">Ghi chú đơn hàng</h5>
+                    <textarea class="form-control mt-2" rows="5" placeholder="Thêm ghi chú cho đơn hàng..."
+                              style="border-radius:6px; border:1px solid #ddd;"></textarea>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-md-4">
+                <div class="order-box">
+                    <h4>Thông tin đơn hàng</h4>
+
+                    <div class="total-line">
+                        <span>Tổng tiền:</span>
+                        <span class="total-price">@Model.Sum(x => x.SoLuong * x.Gia).ToString("N0") đ</span>
+                    </div>
+
+                    <a href="/DonHang/ThanhToan" class="btn btn-danger btn-lg w-100 mt-3">THANH TOÁN</a>
+                </div>
+
+                <!-- CHÍNH SÁCH -->
+                <div class="policy-box mt-4 p-4" style="background:white; font-size:15px;">
+                    <p>✔ Miễn phí 1 đổi 1 – <strong>Bảo hành 2 năm</strong> – Bảo trì trọn đời (*)</p>
+                    <p>✔ Thiết kế bởi chuyên gia <strong>Đan Mạch & Hàn Quốc</strong></p>
+                    <p>✔ Chất lượng quốc tế – tiêu chuẩn xuất khẩu</p>
+                    <p>✔ Sản xuất tại SAVIMEX – <strong>40 năm kinh nghiệm</strong></p>
+                    <p style="font-size:13px; opacity:0.8;">
+                        (*) Không áp dụng cho danh mục Đồ Trang Trí <br />
+                        (**) Clearance bảo hành 01 năm.
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<script>
+    // Tăng số lượng
+    $(document).on("click", ".btn-plus", function () {
+        let id = $(this).data("id");
+
+        $.post("/GioHang/CapNhatSoLuong", { id: id, type: "+" }, function (res) {
+            if (res.success) {
+                location.reload();
+            }
+        });
+    });
+
+    // Giảm số lượng
+    $(document).on("click", ".btn-minus", function () {
+        let id = $(this).data("id");
+
+        $.post("/GioHang/CapNhatSoLuong", { id: id, type: "-" }, function (res) {
+            if (res.success) {
+                location.reload();
+            }
+        });
+    });
+
+    // Xóa sản phẩm
+    $(document).on("click", ".btn-remove", function () {
+        let id = $(this).data("id");
+
+        $.post("/GioHang/Xoa/" + id, function (res) {
+            if (res.success) {
+                location.reload();
+            }
+        });
+    });
+</script>

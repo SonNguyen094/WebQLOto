@@ -1,0 +1,61 @@
+﻿@model TKW.Models.DashboardViewModel
+
+@{
+    ViewBag.Title = "Dashboard - Quản lý Doanh Thu";
+}
+<!-- Doanh thu theo Quý -->
+<h3>Doanh Thu Theo Quý</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nam</th>
+            <th>Quý</th>
+            <th>Doanh Thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.DoanhThuTheoQuy)
+        {
+            <tr>
+                <td>@item.Nam</td>
+                <td>@item.Quy</td>
+                <td>@item.DoanhThu.ToString("C0")</td> <!-- Hiển thị tiền với định dạng VND -->
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Doanh thu theo Năm -->
+<h3>Doanh Thu Theo Năm</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nam</th>
+            <th>Doanh Thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.DoanhThuTheoNam)
+        {
+            <tr>
+                <td>@item.Nam</td>
+                <td>@item.DoanhThu.ToString("C0")</td> <!-- Hiển thị tiền với định dạng VND -->
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- Nút quay lại trang chủ -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminTrangChu")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang chủ
+    </a>
+</div>
+
+<style>
+    /* Tạo hiệu ứng hover */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+</style>

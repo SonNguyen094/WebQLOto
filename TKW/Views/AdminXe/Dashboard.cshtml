@@ -1,0 +1,84 @@
+﻿@model TKW.Models.DashboardViewModel
+
+@{
+    ViewBag.Title = "Hoạt động đăng bán xe";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Hoạt động đăng bán xe gần đây</h2>
+
+    @if (Model.XeGanDay != null && Model.XeGanDay.Any())
+    {
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Tiêu đề</th>
+                    <th>Danh mục</th>
+                    <th>Hãng xe</th>
+                    <th>Giá</th>
+                    <th>Người đăng</th>
+                    <th>Ngày đăng</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var xe in Model.XeGanDay)
+                {
+                    <tr>
+                        <td>@xe.TieuDe</td>
+                        <td>@xe.TenDanhMuc</td>
+                        <td>@xe.TenHangXe</td>
+                        <td>@xe.Gia.ToString("N0") VNĐ</td>
+                        <td>@xe.TenNguoiDang</td>
+                        <td>@xe.NgayDang.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @if (xe.TrangThaiTin == "Chờ duyệt")
+                            {
+                                <span class="badge bg-warning text-dark">@xe.TrangThaiTin</span>
+                            }
+                            else if (xe.TrangThaiTin == "Đã duyệt")
+                            {
+                                <span class="badge bg-success">@xe.TrangThaiTin</span>
+                            }
+                            else if (xe.TrangThaiTin == "Bị khóa")
+                            {
+                                <span class="badge bg-danger">@xe.TrangThaiTin</span>
+                            }
+                        </td>
+                        <td>
+                            @if (xe.TrangThaiTin == "Chờ duyệt")
+                            {
+                                using (Html.BeginForm("DuyetTin", "AdminXe", FormMethod.Post, new { @style = "display:inline" }))
+                                {
+                                    @Html.Hidden("id", xe.IdXe)
+                                    <button type="submit" class="btn btn-sm btn-success mb-1">Duyệt</button>
+                                }
+                                using (Html.BeginForm("KhoaTin", "AdminXe", FormMethod.Post, new { @style = "display:inline" }))
+                                {
+                                    @Html.Hidden("id", xe.IdXe)
+                                    <button type="submit" class="btn btn-sm btn-danger">Khóa</button>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">Không thể thao tác</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">Hiện không có tin đăng nào.</div>
+    }
+</div>
+
+<!-- Nút quay lại trang chủ -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminTrangChu")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang chủ
+    </a>
+</div>

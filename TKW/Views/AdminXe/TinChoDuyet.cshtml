@@ -1,0 +1,54 @@
+﻿@model List<TKW.Models.Xe>
+@{
+    ViewBag.Title = "Danh sách tin chờ duyệt";
+}
+
+<h2>Danh sách tin chờ duyệt</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tiêu đề</th>
+            <th>Người bán</th>
+            <th>Ngày đăng</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var xe in Model)
+        {
+            <tr>
+                <td>@xe.TieuDe</td>
+                <td>@xe.NguoiDung.HoTen</td>
+                <td>@xe.NgayDang</td>
+                <td>@xe.TrangThaiTin</td>
+                <td>
+                    @using (Html.BeginForm("DuyetTin", "AdminXe", new { id = xe.IdXe }, FormMethod.Post))
+                    {
+                        <button type="submit" class="btn btn-success btn-sm">Duyệt</button>
+                    }
+                    @using (Html.BeginForm("KhoaTin", "AdminXe", new { id = xe.IdXe }, FormMethod.Post))
+                    {
+                        <button type="submit" class="btn btn-danger btn-sm">Khóa</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- Nút quay lại trang chủ -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminTrangChu")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang chủ
+    </a>
+</div>
+
+<style>
+    /* Tạo hiệu ứng hover */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+</style>

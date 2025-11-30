@@ -1,0 +1,20 @@
+﻿@model TKW.Models.NguoiDung
+
+@{
+    ViewBag.Title = "Xác nhận xóa nhân viên";
+}
+
+<h2>Xác nhận xóa nhân viên</h2>
+
+<div>
+    <p>Bạn có chắc chắn muốn xóa nhân viên <strong>@Model.HoTen</strong>?</p>
+    <form method="post">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("id", Model.IdNguoiDung)  <!-- Truyền IdNguoiDung -->
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a href="@Url.Action("Index", "AdminQLNhanVien")" class="btn btn-secondary">Hủy</a>
+        </div>
+    </form>
+</div>

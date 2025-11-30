@@ -1,0 +1,73 @@
+﻿@model TKW.Models.NguoiDung
+
+@{
+    ViewBag.Title = "Thêm nhân viên mới";
+}
+
+<h2>Thêm nhân viên mới</h2>
+
+@using (Html.BeginForm("Create", "AdminQLNhanVien", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.HoTen)
+        @Html.TextBoxFor(model => model.HoTen, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.HoTen)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Email)
+        @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.Email)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.MatKhau)
+        @Html.PasswordFor(model => model.MatKhau, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.MatKhau)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.DienThoai)
+        @Html.TextBoxFor(model => model.DienThoai, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.DienThoai)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.DiaChi)
+        @Html.TextBoxFor(model => model.DiaChi, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.DiaChi)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.VaiTro)
+        @Html.DropDownListFor(model => model.VaiTro, new List<SelectListItem>
+        {
+            new SelectListItem { Text = "User", Value = "User" },
+            new SelectListItem { Text = "Seller", Value = "Seller" },
+            new SelectListItem { Text = "Admin", Value = "Admin" }
+        }, "Chọn vai trò", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.VaiTro)
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Thêm mới" class="btn btn-success" />
+    </div>
+}
+
+<!-- Nút quay lại trang danh sách nhân viên -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminQLNhanVien")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại danh sách
+    </a>
+</div>
+
+<style>
+    /* Tạo hiệu ứng hover cho các nút */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+</style>

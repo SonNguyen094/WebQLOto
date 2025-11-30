@@ -1,0 +1,61 @@
+﻿@model IEnumerable<TKW.Models.DanhMucXe>
+@{
+    ViewBag.Title = "Quản lý danh mục xe";
+}
+
+<div class="container-fluid mt-4">
+    <h2>Quản lý danh mục xe</h2>
+
+    <a href="@Url.Action("Create")" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-circle"></i> Thêm danh mục mới
+    </a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Mã danh mục</th>
+                <th>Tên danh mục</th>
+                <th>Mô tả</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dm in Model)
+            {
+                <tr>
+                    <td>@dm.IdDanhMuc</td>
+                    <td>@dm.TenDanhMuc</td>
+                    <td>@dm.MoTa</td>
+                    <td>
+                        <a href="@Url.Action("Edit", new { id = dm.IdDanhMuc })" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil-square"></i> Sửa
+                        </a>
+                        <a href="@Url.Action("Delete", new { id = dm.IdDanhMuc })" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<!-- Nút quay lại trang chủ -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminTrangChu")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang chủ
+    </a>
+</div>
+
+<style>
+    /* Tạo hiệu ứng hover */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+</style>

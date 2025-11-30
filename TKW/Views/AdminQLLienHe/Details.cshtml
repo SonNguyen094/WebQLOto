@@ -1,0 +1,69 @@
+﻿@model TKW.Models.LienHe
+@{
+    ViewBag.Title = "Chi tiết Liên Hệ";
+}
+<!-- Card for the detail content -->
+<div class="card shadow-lg mb-4">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Thông tin Liên Hệ</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Tên người mua:</dt>
+            <dd class="col-sm-9">@Model.TenNguoiMua</dd>
+
+            <dt class="col-sm-3">Email:</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Số điện thoại:</dt>
+            <dd class="col-sm-9">@Model.DienThoai</dd>
+
+            <dt class="col-sm-3">Nội dung:</dt>
+            <dd class="col-sm-9">@Model.NoiDung</dd>
+
+            <dt class="col-sm-3">Ngày gửi:</dt>
+            <dd class="col-sm-9">@Model.NgayGui</dd>
+
+            <dt class="col-sm-3">Xe:</dt>
+            <dd class="col-sm-9">@Model.Xe.TieuDe</dd>
+        </dl>
+    </div>
+</div>
+
+<!-- Back button -->
+<div class="mt-4 d-flex justify-content-end">
+    <a href="@Url.Action("Index", "AdminQLLienHe")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang liên hệ 
+    </a>
+</div>
+
+<!-- Custom styles -->
+<style>
+    /* Tạo hiệu ứng hover */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+
+    /* Tùy chỉnh card header */
+    .card-header {
+        font-size: 1.25rem;
+        font-weight: 600;
+        border-bottom: 2px solid #ddd;
+    }
+
+    /* Tùy chỉnh card body */
+    .card-body {
+        font-size: 1rem;
+    }
+
+    /* Cải tiến khoảng cách giữa các phần tử trong danh sách */
+    dl.row dt {
+        font-weight: bold;
+    }
+
+    dl.row dd {
+        padding-left: 15px;
+    }
+</style>

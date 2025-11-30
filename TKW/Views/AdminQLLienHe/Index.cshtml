@@ -1,0 +1,55 @@
+﻿@model IEnumerable<TKW.Models.LienHe> 
+@{
+    ViewBag.Title = "Quản lý Liên Hệ";
+}
+<!-- Hiển thị tổng số liên hệ -->
+<div class="alert alert-info">
+    Tổng số liên hệ: @Model.Count()
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Người Mua</th>
+            <th>Xe</th>
+            <th>Email</th>
+            <th>Ngày Gửi</th>
+            <th>Thao Tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenNguoiMua</td>
+                <td>@item.Xe.TieuDe</td>
+                <td>@item.Email</td>
+                <td>@item.NgayGui</td>
+                <td>
+                    <a href="@Url.Action("Details", "AdminQLLienHe", new { id = item.IdLienHe })" class="btn btn-info">Chi tiết</a>
+
+                    @using (Html.BeginForm("Delete", "AdminQLLienHe", new { id = item.IdLienHe }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">Xóa</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- Nút quay lại trang chủ -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminTrangChu")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang chủ
+    </a>
+</div>
+
+<style>
+    /* Tạo hiệu ứng hover */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+</style>

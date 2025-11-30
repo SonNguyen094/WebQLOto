@@ -1,0 +1,38 @@
+﻿@model TKW.Models.DanhMucXe
+@{
+    ViewBag.Title = "Thêm danh mục mới";
+}
+
+<div class="container mt-4">
+    <h2>Thêm danh mục mới</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <!-- Trường Mã Danh Mục -->
+        <div class="mb-3">
+            <label for="IdDanhMuc" class="control-label">Mã Danh Mục</label>  <!-- Tiêu đề tùy chỉnh -->
+            @Html.TextBoxFor(m => m.IdDanhMuc, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.IdDanhMuc, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Trường Tên Danh Mục -->
+        <div class="mb-3">
+            <label for="TenDanhMuc" class="control-label">Tên Danh Mục</label>  <!-- Tiêu đề tùy chỉnh -->
+            @Html.TextBoxFor(m => m.TenDanhMuc, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.TenDanhMuc, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Trường Mô Tả -->
+        <div class="mb-3">
+            <label for="MoTa" class="control-label">Mô Tả</label>  <!-- Tiêu đề tùy chỉnh -->
+            @Html.TextAreaFor(m => m.MoTa, new { @class = "form-control", rows = 3 })
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-save"></i> Lưu
+        </button>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+    }
+</div>

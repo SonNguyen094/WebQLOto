@@ -1,0 +1,69 @@
+﻿@model IEnumerable<TKW.Models.XeViewModel>
+
+@{
+    ViewBag.Title = "Danh sách xe";
+}
+
+<h2>Danh sách xe</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Biển số</th>
+            <th>Tiêu đề</th>
+            <th>Danh mục</th>
+            <th>Hãng xe</th>
+            <th>Giá</th>
+            <th>Trạng thái</th>
+            <th>Ngày đăng</th>
+            <th>Thông tin thêm</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var xe in Model)
+        {
+            <tr>
+                <td>@xe.IdXe</td>
+                <td>@xe.TieuDe</td>
+                <td>@xe.TenDanhMuc</td>
+                <td>@xe.TenHangXe</td>
+                <td>@xe.Gia.ToString("N0") VNĐ</td>
+                <td>@xe.TrangThaiTin</td>
+                <td>@xe.NgayDang.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <button class="btn btn-info" data-bs-toggle="collapse" data-bs-target="#collapse-@xe.IdXe">
+                        Xem chi tiết
+                    </button>
+                    <div id="collapse-@xe.IdXe" class="collapse mt-2">
+                        <ul>
+                            <li><strong>Năm sản xuất:</strong> @xe.NamSX</li>
+                            <li><strong>Số km:</strong> @xe.SoKM km</li>
+                            <li><strong>Màu sắc:</strong> @xe.MauSac</li>
+                            <li><strong>Động cơ:</strong> @xe.DongCo</li>
+                            <li><strong>Công suất:</strong> @xe.CongSuat</li>
+                            <li><strong>Kích thước:</strong> @xe.KichThuoc</li>
+                            <li><strong>Xuất xứ:</strong> @xe.XuatXu</li>
+                            <li><strong>Mô tả ngắn:</strong> @xe.MoTaNgan</li>
+                            <li><strong>Địa điểm:</strong> @xe.DiaDiem</li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- Nút quay lại trang chủ -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminTrangChu")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang chủ
+    </a>
+</div>
+
+<style>
+    /* Tạo hiệu ứng hover */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+</style>

@@ -1,0 +1,186 @@
+﻿@model TKW.Models.DashboardViewModel
+@{
+    ViewBag.Title = "Trang Chủ Admin";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container-fluid mt-4">
+    <!-- ===== Tổng quan & Hoạt động xe ===== -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <a href="@Url.Action("DanhSachXe", "AdminXe")" class="text-decoration-none">
+                <div class="card text-white bg-primary h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Tổng xe</h5>
+                        <p class="card-text fs-3 fw-bold">@Model.TongXe</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="@Url.Action("TinChoDuyet", "AdminXe")" class="text-decoration-none">
+                <div class="card text-white bg-warning h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Tin chờ duyệt</h5>
+                        <p class="card-text fs-3 fw-bold">@Model.TinChoDuyet</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="@Url.Action("Index", "AdminNguoiDung")" class="text-decoration-none">
+                <div class="card text-white bg-success h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Tổng người dùng</h5>
+                        <p class="card-text fs-3 fw-bold">@Model.TongNguoiDung</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="@Url.Action("Index", "AdminQLNhanVien")" class="text-decoration-none">
+                <div class="card border-danger h-100 text-center bg-danger text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Tổng nhân viên</h5>
+                        <p class="card-text fs-3 fw-bold">@Model.TongNhanVien</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== Hoạt động đăng bán xe & danh mục/doanh thu ===== -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <a href="@Url.Action("Dashboard", "AdminXe")" class="text-decoration-none">
+                <div class="card text-white bg-info h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Hoạt động đăng bán xe</h5>
+                        <p class="card-text fs-6">Xem các tin đăng mới nhất</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="@Url.Action("Index", "AdminDanhMuc")" class="text-decoration-none">
+                <div class="card border-info h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Tổng danh mục</h5>
+                        <p class="card-text fs-3 fw-bold">@Model.TongDanhMuc</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="@Url.Action("Index", "AdminQLDoanhThu")" class="text-decoration-none">
+                <div class="card border-success h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Tổng doanh thu</h5>
+                        <p class="card-text fs-3 fw-bold">@Model.TongDoanhThu.ToString("N0") VNĐ</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="@Url.Action("Index", "AdminQLLienHe")" class="text-decoration-none">
+                <div class="card border-warning h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Liên hệ mới hôm nay</h5>
+                        <p class="card-text fs-3 fw-bold">@Model.LienHeMoi</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== Biểu đồ ===== -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-light fw-bold">Số lượng xe theo loại</div>
+                <div class="card-body">
+                    <canvas id="chartLoaiXe"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-light fw-bold">Số lượng xe theo hãng</div>
+                <div class="card-body">
+                    <canvas id="chartHangXe"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-12">
+            <div class="card h-100">
+                <div class="card-header bg-light fw-bold">Xe được yêu thích</div>
+                <div class="card-body">
+                    <canvas id="chartYeuThich"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Chart.js ===== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Loại xe
+    new Chart(document.getElementById('chartLoaiXe'), {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.LoaiXe)),
+            datasets: [{
+                label: 'Số lượng xe',
+                data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.SoLuongTheoLoai)),
+                backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        }
+    });
+
+    // Hãng xe
+    new Chart(document.getElementById('chartHangXe'), {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.HangXe)),
+            datasets: [{
+                label: 'Số lượng xe',
+                data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.SoLuongTheoHang)),
+                backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                borderColor: 'rgba(255, 99, 132, 1)',
+                borderWidth: 1
+            }]
+        }
+    });
+
+    // Xe yêu thích
+    new Chart(document.getElementById('chartYeuThich'), {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.XeYeuThich)),
+            datasets: [{
+                label: 'Lượt yêu thích',
+                data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.LuotYeuThich)),
+                backgroundColor: 'rgba(255, 206, 86, 0.5)',
+                borderColor: 'rgba(255, 206, 86, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            indexAxis: 'y'
+        }
+    });
+</script>

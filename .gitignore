@@ -1,0 +1,19 @@
+# Visual Studio cache
+.vs/
+*.user
+*.suo
+
+# Build outputs
+bin/
+obj/
+
+# Temporary files
+*.log
+*.pdb
+*.tmp
+
+# NuGet
+packages/
+
+# Publish profiles
+Properties/PublishProfiles/

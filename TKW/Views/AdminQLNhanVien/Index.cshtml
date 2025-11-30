@@ -1,0 +1,78 @@
+﻿@model IEnumerable<TKW.Models.NguoiDung>
+
+@{
+    ViewBag.Title = "Danh sách nhân viên (Seller)";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+<style>
+    .custom-btn {
+        max-width: 220px;
+        padding: 8px 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .custom-btn-sm {
+        font-size: 14px;
+        padding: 8px 15px;
+        white-space: nowrap;
+    }
+</style>
+<div class="text-end mt-4">
+    <a href="@Url.Action("Create", "AdminQLNhanVien")" class="btn btn-success custom-btn rounded-pill shadow-sm d-flex align-items-center justify-content-center">
+        <i class="fas fa-user-plus me-2"></i> Thêm nhân viên mới
+    </a>
+</div>
+<h1> </h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ</th>
+            <th>Ngày tạo</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var seller in Model)
+        {
+            <tr>
+                <td>@seller.HoTen</td>
+                <td>@seller.Email</td>
+                <td>@seller.DienThoai</td>
+                <td>@seller.DiaChi</td>
+                <td>@seller.NgayTao</td>
+                <td>@(seller.TrangThai.HasValue && seller.TrangThai.Value ? "Kích hoạt" : "Bị khóa")</td> <!-- Sửa dòng này -->
+                <td>
+                    <a href="@Url.Action("Edit", "AdminQLNhanVien", new { id = seller.IdNguoiDung })" class="btn btn-warning">Chỉnh sửa</a>
+                    <a href="@Url.Action("Delete", "AdminQLNhanVien", new { id = seller.IdNguoiDung })" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa nhân viên này?');">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- Nút quay lại trang chủ -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminTrangChu")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang chủ
+    </a>
+</div>
+
+<style>
+    /* Tạo hiệu ứng hover */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+</style>

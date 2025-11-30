@@ -1,0 +1,66 @@
+﻿@model IEnumerable<TKW.Models.NguoiDung>
+@{
+    ViewBag.Title = "Quản lý người dùng";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+    <h2 class="mb-4">Quản lý người dùng</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <a href="@Url.Action("Create")" class="btn btn-primary mb-3">Thêm người dùng mới</a>
+
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>SĐT</th>
+                <th>Vai trò</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.HoTen</td>
+                    <td>@user.Email</td>
+                    <td>@user.DienThoai</td>
+                    <td>
+                        @if (user.VaiTro == "Admin")
+                        {<span class="badge bg-success">@user.VaiTro</span> }
+                    else if (user.VaiTro == "Seller")
+                    { <span class="badge bg-primary">@user.VaiTro</span> }
+                else
+                { <span class="badge bg-secondary">@user.VaiTro</span>}
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Edit", new { id = user.IdNguoiDung })" class="btn btn-sm btn-warning">Sửa</a>
+                        <a href="@Url.Action("Delete", new { id = user.IdNguoiDung })" class="btn btn-sm btn-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<!-- Nút quay lại trang chủ -->
+<div class="mt-4 d-flex justify-content-end mb-4">
+    <a href="@Url.Action("Index", "AdminTrangChu")" class="btn btn-primary btn-lg shadow-lg px-4 py-2 rounded-pill custom-hover">
+        Quay lại trang chủ
+    </a>
+</div>
+
+<style>
+    /* Tạo hiệu ứng hover */
+    .custom-hover:hover {
+        background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+        transform: scale(1.05); /* Phóng to nút một chút khi hover */
+        transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    }
+</style>
